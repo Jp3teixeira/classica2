@@ -38,6 +38,14 @@
   object-fit: contain;
 }
 
+.menubar-logo-name {
+  margin-left: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink);
+}
+
 .menubar-nav {
   display: flex;
   gap: 2px;

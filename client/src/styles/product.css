@@ -472,16 +472,20 @@
   margin-top: 22px;
   padding: 0 18px;
   border-radius: 10px;
-  background: var(--text);
+  background: var(--brand-red);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
-  transition: opacity var(--transition-fast);
+  transition: background var(--transition-fast);
+}
+
+.detail-cta:active {
+  background: var(--brand-red-strong);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .detail-cta:hover {
-    opacity: 0.88;
+    background: var(--brand-red-strong);
   }
 }
 

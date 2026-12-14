@@ -68,8 +68,9 @@
   background: transparent;
 }
 
+/* O ponto da Dock é o ponto vermelho do logótipo */
 .dock-dot[data-active='true'] {
-  background: #3a3a3c;
+  background: var(--brand-red);
 }
 
 /* Tooltip — mostra o nome da categoria acima do ícone */
