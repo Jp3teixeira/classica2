@@ -1,6 +1,7 @@
 /**
  * Gera os ativos de marca a partir do logótipo original:
  *
+ *   public/favicon.svg          ícone do separador (vetorial)
  *   public/favicon-32.png       ícone do separador
  *   public/favicon-192.png      Android / PWA
  *   public/apple-touch-icon.png ecrã principal do iOS (180x180)
@@ -16,30 +17,30 @@
 
 import sharp from 'sharp';
 import path from 'node:path';
+import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// Ícone (só a marca "C") para contextos pequenos e quadrados — o lockup
-// completo (com "Artes Gráficas") fica ilegível a 32px. Ambos são PNG com alfa.
-const ICON = path.join(ROOT, 'assets-source', 'imagens', 'Logos', 'classica-icon.png');
 const LOGO = path.join(ROOT, 'assets-source', 'imagens', 'Logos', 'classica-logo.png');
 const PUBLIC = path.join(ROOT, 'public');
-const BG = { r: 245, g: 245, b: 247, alpha: 1 }; // --surface-muted
 
-// ── Favicons: ícone sobre fundo claro, em quadrado ───────────────────────────
+// ── Favicons: versão arredondada da marca (círculo branco, "C" de pontas
+// redondas e ponto vermelho), desenhada em SVG para ficar nítida em qualquer
+// tamanho. O SVG também é servido diretamente (public/favicon.svg).
+const FAVICON_SVG = path.join(ROOT, 'assets-source', 'imagens', 'Logos', 'classica-favicon.svg');
+await fs.copyFile(FAVICON_SVG, path.join(PUBLIC, 'favicon.svg'));
+
 for (const size of [32, 192]) {
-    const icon = await sharp(ICON)
-        .resize({ width: Math.round(size * 0.86), fit: 'inside' })
-        .toBuffer();
-
-    await sharp({ create: { width: size, height: size, channels: 4, background: BG } })
-        .composite([{ input: icon, gravity: 'center' }])
+    await sharp(FAVICON_SVG, { density: 600 })
+        .resize(size, size)
         .png({ compressionLevel: 9 })
         .toFile(path.join(PUBLIC, `favicon-${size}.png`));
 }
 
-const appleIcon = await sharp(ICON).resize({ width: 156, fit: 'inside' }).toBuffer();
-await sharp({ create: { width: 180, height: 180, channels: 4, background: BG } })
+// iOS já arredonda os cantos do ícone: fundo branco a toda a área, com a
+// mesma marca ao centro.
+const appleIcon = await sharp(FAVICON_SVG, { density: 600 }).resize(180, 180).toBuffer();
+await sharp({ create: { width: 180, height: 180, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } })
     .composite([{ input: appleIcon, gravity: 'center' }])
     .png({ compressionLevel: 9 })
     .toFile(path.join(PUBLIC, 'apple-touch-icon.png'));
