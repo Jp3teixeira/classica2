@@ -76,6 +76,20 @@ Inspirado no macOS (Finder, MenuBar, Dock). O utilizador "abre" categorias como 
 
 **Em desktop** o conceito é o original, intacto. **Em ecrãs ≤900px** a interação é traduzida para toque, mantendo a identidade visual: a Dock dá lugar a uma barra de navegação inferior permanente, a sidebar de subcategorias dá lugar a uma barra horizontal, e a janela passa a ecrã inteiro. O discriminador é `(hover: hover) and (pointer: fine)`, não a largura — para tratar corretamente portáteis com ecrã táctil e iPads com trackpad.
 
+## Design "Um ponto" (desktop, dez. 2026 — em teste)
+
+Em **desktop** (> 900px) o site usa o design "Um ponto": páginas com scroll
+normal, janelas com um só ponto vermelho, dock com "Pedir orçamento".
+Código em `src/components/UmPonto/` e estilos em `src/styles/umponto.css`.
+
+- `/` página inicial · `/embalagens` (e restantes categorias) montras ·
+  `/configurador` configurador da caixa 8 (abas invertidas, CSS 3D + planificação SVG).
+- Em **ecrã compacto** (≤ 900px) fica o site anterior (Shell, Finder, TabBar),
+  intacto; só `/configurador` é novo também aí.
+- Ordem, nomes curtos e fotos de capa das montras: `src/data/montras.js`.
+- "Enviar pedido" abre um `mailto:` com o pedido escrito — ainda não há
+  serviço de envio de email.
+
 ## URLs
 
 ```
