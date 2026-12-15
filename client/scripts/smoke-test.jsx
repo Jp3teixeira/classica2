@@ -15,6 +15,11 @@
  *   · em modo compacto aparece a TabBar e a barra de subcategorias
  *   · o contacto abre por clique e tem um mailto: real
  *
+ * Desde o design "Um ponto" (dez. 2026) o desktop tem páginas novas (home,
+ * montras e configurador) e o site anterior ficou só para ecrã compacto. Por
+ * isso as secções antigas correm em modo compacto e a secção "umponto", no
+ * fim, cobre o desktop.
+ *
  * Correr com: npm run test
  */
 
@@ -36,7 +41,7 @@ const dom = new JSDOM(
     { url: 'https://www.classicaag.pt/', pretendToBeVisual: true }
 );
 
-let compact = false;
+let compact = true;
 dom.window.matchMedia = (query) => ({
     media: query,
     matches: query.includes('max-width: 900px') ? compact
@@ -250,7 +255,7 @@ for (const label of ['desktop', 'compacto (telemóvel)']) {
         for (const category of NAV) {
             for (const sub of category.subcategories) {
                 await go(buildPath(category, sub));
-                for (const link of $$('.product-card-link')) {
+                for (const link of $$(compact ? '.product-card-link' : '.up-item')) {
                     reached.add(link.getAttribute('href'));
                 }
             }
@@ -260,7 +265,7 @@ for (const label of ['desktop', 'compacto (telemóvel)']) {
     });
 }
 
-compact = false;
+compact = true;
 
 await test('cada subcategoria é alcançável a partir da janela aberta', async () => {
     for (const category of NAV) {
@@ -302,9 +307,9 @@ await test('a navegação continua utilizável com a janela aberta', async () =>
     await go('/catalogos/todos');
     assert.equal($$('[inert]').length, 0,
         'nada deve ficar inert: a janela do Finder não é modal');
-    const menubarLinks = $$('.menubar-item[href]');
-    assert.ok(menubarLinks.length >= 6, 'a MenuBar devia manter os links de categoria');
-    assert.ok(!$('.menubar').hasAttribute('inert'), 'a MenuBar não deve ficar inert');
+    const navLinks = $$('.tabbar a[href]');
+    assert.ok(navLinks.length >= 5, 'a barra de navegação devia manter os links de categoria');
+    assert.ok(!$('.tabbar').hasAttribute('inert'), 'a barra de navegação não deve ficar inert');
 });
 
 await test('trocar de categoria não fecha nem remonta a janela', async () => {
@@ -316,8 +321,8 @@ await test('trocar de categoria não fecha nem remonta a janela', async () => {
     // Os links de categoria apontam já para a 1ª subcategoria: uma navegação
     // só, sem o redirecionamento de /categoria que desmontava a janela durante
     // um render e a fazia reabrir com a animação de entrada.
-    const outros = $$('.menubar-item[href]').find((a) => a.textContent.trim() === 'Outros');
-    assert.ok(outros, 'falta o link "Outros" na MenuBar');
+    const outros = $$('.catnav-chip[href]').find((a) => a.textContent.includes('Outros'));
+    assert.ok(outros, 'falta o link "Outros" nas categorias');
     assert.equal(outros.getAttribute('href'), '/outros/brochuras',
         'o link devia apontar diretamente para a 1ª subcategoria');
 
@@ -352,10 +357,10 @@ await test('a subcategoria ativa é comunicada com aria-selected', async () => {
     assert.ok(current.includes('/livros/capa-dura'), 'falta aria-selected na subcategoria ativa');
 });
 
-await test('a categoria ativa é comunicada na MenuBar', async () => {
+await test('a categoria ativa é comunicada na barra de navegação', async () => {
     await go('/livros/capa-dura');
-    const active = $$('.menubar-item.active');
-    assert.ok(active.length >= 1, 'nenhum item da MenuBar marcado como ativo');
+    const active = $$('.tabbar-link[aria-current="true"]');
+    assert.ok(active.length >= 1, 'nenhum item da barra marcado como ativo');
 });
 
 await test('a galeria é um tablist com estado selecionado', async () => {
@@ -488,15 +493,6 @@ await test('o contacto abre por clique e tem um mailto: real', async () => {
     assert.equal(trigger.getAttribute('aria-expanded'), 'false', 'Escape devia fechar o painel');
 });
 
-compact = false;
-
-await test('em desktop o contacto também abre por clique na MenuBar', async () => {
-    await go('/');
-    await click($('.contacts-trigger'));
-    assert.ok($('.contact-panel'), 'o painel não abriu');
-    assert.ok($('a[href^="mailto:"]'));
-    await press('Escape');
-});
 
 begin('seo', 'SEO');
 
@@ -516,6 +512,94 @@ await test('todos os produtos são links rastreáveis (<a href>)', async () => {
     const links = $$('.product-card-link');
     assert.equal(links.length, 5);
     assert.ok(links.every((a) => a.tagName === 'A' && a.getAttribute('href')?.startsWith('/')));
+});
+
+begin('umponto', 'Desktop: design "Um ponto"');
+
+compact = false;
+
+await test('a home desktop tem a dock sem "Início" e as ações levam ao configurador', async () => {
+    await go('/');
+    assert.ok(!$('[role="dialog"]'), 'nenhum diálogo devia estar aberto');
+    const dock = $('.up-dock');
+    assert.ok(dock, 'falta a dock');
+    const labels = $$('.up-dock a').map((a) => a.textContent.trim());
+    assert.deepEqual(labels, ['Montras', 'Caixas', 'Contacto', 'Pedir orçamento']);
+    const pedir = $$('a').filter((a) => a.textContent.trim() === 'Pedir orçamento');
+    assert.ok(pedir.length >= 4, 'faltam botões "Pedir orçamento"');
+    assert.ok(pedir.every((a) => a.getAttribute('href') === '/configurador'), 'todos os "Pedir orçamento" deviam ir para /configurador');
+    assert.ok($('a[href="mailto:geral@classicaag.pt"]'), 'falta o email no rodapé');
+    assert.equal($$('.up-home-card').length, 6, 'deviam ser 6 montras');
+});
+
+await test('/embalagens mostra todas as embalagens e /embalagens/cartolina só as de cartolina', async () => {
+    const emb = NAV.find((c) => c.id === 'embalagens');
+    const total = emb.subcategories.reduce((n, s) => n + s.products.length, 0);
+    await go('/embalagens');
+    assert.equal(currentPath, '/embalagens', 'não devia redirecionar');
+    assert.equal($$('.up-item').length, total);
+    await go('/embalagens/cartolina');
+    const cart = emb.subcategories.find((s) => s.slug === 'cartolina').products.length;
+    assert.equal($$('.up-item').length, cart);
+    assert.ok($('.up-seg a[aria-current="true"]').textContent.includes('Cartolina'));
+});
+
+await test('o URL de um trabalho mostra-o na vista rápida', async () => {
+    await go('/livros/capa-dura/gps-peregrino');
+    assert.match($('.up-quick-name').textContent, /GPS Peregrino/);
+    assert.match($('.up-item[aria-current="true"]').textContent, /GPS Peregrino/);
+    assert.equal($('link[rel="canonical"]').href, 'https://www.classicaag.pt/livros/capa-dura/gps-peregrino');
+    await go('/livros/capa-dura/ld4');
+    assert.match($('.up-quick-name').textContent, /GPS Peregrino/);
+});
+
+for (const [path, label] of [
+    ['/categoria-inexistente', 'categoria inválida'],
+    ['/livros/capa-dura/produto-inexistente', 'produto inválido'],
+    ['/a/b/c/d/e', 'profundidade excessiva'],
+]) {
+    await test(`desktop: ${path} → 404 (${label})`, async () => {
+        await go(path);
+        assert.ok($('.not-found'), 'devia mostrar a página 404');
+        assert.equal($('meta[name="robots"]').content, 'noindex, follow');
+    });
+}
+
+await test('a pesquisa nas montras procura em todas as categorias', async () => {
+    await go('/embalagens');
+    const input = $('.up-search');
+    await act(async () => {
+        const setter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, 'value').set;
+        setter.call(input, 'gps');
+        input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    });
+    await settle();
+    const names = $$('.up-item-name').map((n) => n.textContent);
+    assert.ok(names.length >= 2 && names.every((n) => /GPS/.test(n)), `resultados: ${names.join(', ')}`);
+});
+
+await test('o configurador mostra a caixa 8, a vista 2D e nunca preços', async () => {
+    await go('/configurador');
+    assert.match($('.cfg-model').textContent, /Caixa 8 · Abas invertidas/);
+    assert.ok($$('.bx-p').length >= 10, 'a caixa 3D devia ter painéis e abas');
+    assert.ok(!/€|EUR/.test(document.body.textContent), 'não pode haver preços');
+    assert.ok(document.body.textContent.includes('Sem preços online. Recebe o orçamento por email.'));
+    await click($$('.cfg-bar button').find((b) => b.textContent === '2D'));
+    assert.ok($('.cfg-dieline path'), 'falta a planificação');
+    assert.ok($('.cfg-dieline').textContent.includes('H 150'), 'faltam as cotas');
+});
+
+await test('a folha do pedido valida nome e email antes de enviar', async () => {
+    await go('/configurador');
+    await click($('.cfg-cta'));
+    const sheet = $('.cfg-sheet[role="dialog"]');
+    assert.ok(sheet, 'a folha não abriu');
+    await act(async () => {
+        sheet.querySelector('form').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+    });
+    await settle();
+    assert.equal($$('.cfg-err').length, 2, 'devia pedir nome e email');
+    assert.ok(!$('.cfg-sent'), 'não devia dar o pedido como enviado');
 });
 
 // ── Resultado ────────────────────────────────────────────────────────────────

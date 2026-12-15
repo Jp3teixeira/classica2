@@ -16,7 +16,9 @@ const SITE = 'https://www.classicaag.pt';
 const { getAllPaths } = await import('../src/data/navigation.js');
 
 const today = new Date().toISOString().slice(0, 10);
+// O configurador de caixas (design "Um ponto") não vem do catálogo.
 const paths = getAllPaths();
+paths.splice(1, 0, '/configurador');
 
 /** Prioridade por profundidade: home > categoria > subcategoria > produto. */
 function priorityFor(urlPath) {
