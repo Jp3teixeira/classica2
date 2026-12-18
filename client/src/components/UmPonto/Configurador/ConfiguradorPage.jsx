@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react';
-import { useLocation } from 'react-router-dom';
-import { AnimatePresence, animate } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { animate } from 'framer-motion';
 
 import Box3D from './Box3D';
 import Dieline, { CUT, CREASE } from './Dieline';
-import QuoteSheet from './QuoteSheet';
 import { DEFAULT_DIMS, LIMITS, stageScale } from './geometry';
-import { TopBar, WinDot } from '../Chrome';
+import { TopBar, CloseDot } from '../Chrome';
+import { useCloseWindow, fromHere, PEDIDO_PATH } from '../windowNav';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
 import { useMediaQuery, MQ } from '../../../hooks/useMediaQuery';
 
@@ -22,8 +22,9 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 /**
  * Configurador — Configurador.dc.html, só com a caixa 8 (abas invertidas).
- * Palco 3D/2D à esquerda, inspetor à direita, folha "Pedir orçamento".
- * Nunca mostra preços.
+ * Palco 3D/2D à esquerda, inspetor à direita. "Pedir orçamento" leva à
+ * página do pedido já com a caixa preenchida; ao voltar (ponto vermelho do
+ * pedido ou "Alterar no configurador") a caixa aparece igual. Nunca mostra preços.
  */
 export default function ConfiguradorPage({ montrasPath }) {
     useDocumentMeta({
@@ -32,16 +33,22 @@ export default function ConfiguradorPage({ montrasPath }) {
         path: '/configurador',
     });
     const location = useLocation();
+    const navigate = useNavigate();
+    const close = useCloseWindow('/');
+    const saved = location.state?.config || null;
     const reduced = useMediaQuery(MQ.reducedMotion);
     const compact = useMediaQuery(MQ.compact);
 
-    const [dims, setDims] = useState(DEFAULT_DIMS);
-    const [draft, setDraft] = useState(() => ({ A: '80', B: '80', H: '150' }));
-    const [mat, setMat] = useState(0);
-    const [pr, setPr] = useState(0);
-    const [fin, setFin] = useState(0);
-    const [q, setQ] = useState(2);
-    const [customQty, setCustomQty] = useState('');
+    const [dims, setDims] = useState(() => saved?.dims || DEFAULT_DIMS);
+    const [draft, setDraft] = useState(() => {
+        const d = saved?.dims || DEFAULT_DIMS;
+        return { A: String(d.A), B: String(d.B), H: String(d.H) };
+    });
+    const [mat, setMat] = useState(saved?.mat ?? 0);
+    const [pr, setPr] = useState(saved?.pr ?? 0);
+    const [fin, setFin] = useState(saved?.fin ?? 0);
+    const [q, setQ] = useState(saved?.q ?? 2);
+    const [customQty, setCustomQty] = useState(saved?.customQty ?? '');
     const [file, setFile] = useState('');
     const [fileError, setFileError] = useState('');
     const [dragOver, setDragOver] = useState(false);
@@ -49,7 +56,6 @@ export default function ConfiguradorPage({ montrasPath }) {
     const [t, setT] = useState(1);
     const [rot, setRot] = useState(-38);
     const [tilt, setTilt] = useState(-22);
-    const [sheet, setSheet] = useState(false);
     const ids = { A: useId(), B: useId(), H: useId(), file: useId(), qty: useId() };
 
     // ── Animações (abrir/fechar e rodar) ─────────────────────────────────
@@ -122,18 +128,33 @@ export default function ConfiguradorPage({ montrasPath }) {
     const dimsText = `${dims.A} × ${dims.B} × ${dims.H} mm`;
     const k = useMemo(() => stageScale(dims, compact ? { w: 300, h: 330 } : { w: 560, h: 560 }), [dims, compact]);
 
-    const lines = [
-        `Medidas interiores: A ${dims.A} × B ${dims.B} × H ${dims.H} mm (largura × profundidade × altura)`,
-        `Cartão: ${MATS[mat]}`,
-        `Impressão: ${PRINTS[pr]}`,
-        `Acabamento: ${FINS[fin]}`,
-        `Quantidade: ${qtyText}`,
-        `Arte final: ${file ? `${file} (vou anexar a este email)` : 'a enviar depois'}`,
-    ];
-
     const pick = (on) => (on ? 'is-on' : undefined);
     const stateLabel = t <= 0.001 ? 'Fechada' : t >= 0.999 ? 'Aberta' : `${Math.round(t * 100)}% aberta`;
-    const initialNotes = location.state?.ref ? `Quero algo parecido com: ${location.state.ref}.` : '';
+
+    /** Vai para a página do pedido com a caixa preenchida (e guarda-a para voltar). */
+    const goPedido = () => {
+        const config = { dims, mat, pr, fin, q, customQty };
+        const here = fromHere(location, { config });
+        navigate(PEDIDO_PATH, {
+            state: {
+                ...here,
+                pedido: {
+                    tipo: 'embalagens',
+                    modelo: 'caixa-8',
+                    values: {
+                        medidas: { A: String(dims.A), B: String(dims.B), H: String(dims.H) },
+                        material: MATS[mat],
+                        impressao: PRINTS[pr],
+                        acabamento: FINS[fin],
+                        quantidade: q === 'outra' ? 'outra' : QTYS[q],
+                        qtyCustom: customQty,
+                    },
+                    file,
+                    back: here.from.state,
+                },
+            },
+        });
+    };
 
     return (
         <div className="up-page up-cfg">
@@ -142,7 +163,7 @@ export default function ConfiguradorPage({ montrasPath }) {
             <div className="cfg-wrap">
                 <div className="up-win cfg-win">
                     <div className="cfg-bar">
-                        <WinDot />
+                        <CloseDot onClick={close} label="Fechar o configurador" />
                         <h1 className="cfg-bar-title">Configurador de caixas</h1>
                         <span className="up-flex" />
                         <div role="group" aria-label="Vista" className="up-seg up-seg--btn">
@@ -285,27 +306,11 @@ export default function ConfiguradorPage({ montrasPath }) {
 
                             <div className="cfg-insp-foot">
                                 <div className="cfg-noprice">Sem preços online. Recebe o orçamento por email.</div>
-                                <button type="button" className="cfg-cta" onClick={() => setSheet(true)}>Pedir orçamento</button>
+                                <button type="button" className="cfg-cta" onClick={goPedido}>Pedir orçamento</button>
                             </div>
                         </div>
                     </div>
 
-                    <AnimatePresence>
-                        {sheet && (
-                            <QuoteSheet
-                                summary={(
-                                    <>
-                                        <b>{MODEL}</b> · A {dims.A} × B {dims.B} × H {dims.H} mm<br />
-                                        {MATS[mat]} · {PRINTS[pr]} · {FINS[fin]}<br />
-                                        {qtyText} · Arte: {file || 'a enviar depois'}
-                                    </>
-                                )}
-                                lines={lines}
-                                initialNotes={initialNotes}
-                                onClose={() => setSheet(false)}
-                            />
-                        )}
-                    </AnimatePresence>
                 </div>
             </div>
         </div>

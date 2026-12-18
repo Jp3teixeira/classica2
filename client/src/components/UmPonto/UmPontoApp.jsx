@@ -5,6 +5,7 @@ import HomePage from './HomePage';
 import MontrasPage from './MontrasPage';
 import NotFoundPage from './NotFoundPage';
 import ConfiguradorPage from './Configurador/ConfiguradorPage';
+import PedidoPage from './PedidoPage';
 import { MONTRAS } from '../../data/montras';
 
 const MONTRAS_PATH = `/${MONTRAS[0].id}`;
@@ -45,6 +46,7 @@ export default function UmPontoApp() {
         <Routes>
             <Route path="/" element={<HomePage montrasPath={MONTRAS_PATH} />} />
             <Route path="/configurador" element={<ConfiguradorPage montrasPath={MONTRAS_PATH} />} />
+            <Route path="/pedir-orcamento" element={<PedidoPage montrasPath={MONTRAS_PATH} />} />
             <Route path=":categorySlug" element={<MontrasPage montrasPath={MONTRAS_PATH} />} />
             <Route path=":categorySlug/:subcategorySlug" element={<MontrasPage montrasPath={MONTRAS_PATH} />} />
             <Route path=":categorySlug/:subcategorySlug/:productSlug" element={<MontrasPage montrasPath={MONTRAS_PATH} />} />
@@ -53,8 +55,14 @@ export default function UmPontoApp() {
     );
 }
 
-/** O configurador também em ecrã compacto (o resto do telemóvel fica como estava). */
+/**
+ * O configurador e o pedido também em ecrã compacto (o resto do telemóvel
+ * fica como estava).
+ */
 export function CompactConfigurador() {
     useScrollingDocument();
-    return <ConfiguradorPage montrasPath={MONTRAS_PATH} />;
+    const { pathname } = useLocation();
+    return pathname === '/pedir-orcamento'
+        ? <PedidoPage montrasPath={MONTRAS_PATH} />
+        : <ConfiguradorPage montrasPath={MONTRAS_PATH} />;
 }

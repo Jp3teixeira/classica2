@@ -1,5 +1,7 @@
 import { memo, useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+
+import { PEDIDO_PATH, openState } from './windowNav';
 
 /**
  * Peças partilhadas do design "Um ponto": o "C" com o ponto, a barra de
@@ -16,9 +18,23 @@ export function CMark({ size = 18, stroke = 10, ink = '#1D1D1F', dot = '#D6322B'
     );
 }
 
-/** O único ponto vermelho de cada janela (substitui os três semáforos). */
+/** O único ponto vermelho de cada janela (substitui os três semáforos). Decorativo. */
 export function WinDot() {
     return <span className="up-dot" aria-hidden="true" />;
+}
+
+/**
+ * O ponto vermelho que fecha a janela (como no macOS). Ao passar o rato ou
+ * com foco, mostra um "×" discreto para se perceber que fecha.
+ */
+export function CloseDot({ onClick, label = 'Fechar' }) {
+    return (
+        <button type="button" className="up-dot up-dot--close" onClick={onClick} aria-label={label} title={label}>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="M4 4l4 4M8 4l-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+        </button>
+    );
 }
 
 const DIAS = ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'];
@@ -35,12 +51,16 @@ function useToday() {
 
 /**
  * Barra de menus translúcida. `variant`:
- *   home         → fixa no topo, com "Pedir orçamento" e a data (Main)
- *   montras      → com "Pedir orçamento" (Montras)
- *   configurador → só a navegação (Configurador)
+ *   home         → fixa no topo, com a data (Main)
+ *   montras      → Montras
+ *   configurador → Configurador
+ *   pedido       → Pedir orçamento
+ * O "Pedir orçamento" saiu daqui (pedido do João, 18 dez.): vive nas
+ * montras, no configurador, na Dock e na página dedicada.
  */
 export const TopBar = memo(function TopBar({ variant = 'home', montrasPath }) {
     const today = useToday();
+    const location = useLocation();
     const navClass = ({ isActive }) => (isActive ? 'is-current' : undefined);
 
     return (
@@ -50,12 +70,9 @@ export const TopBar = memo(function TopBar({ variant = 'home', montrasPath }) {
                 Clássica
             </Link>
             <Link to={montrasPath} className={variant === 'montras' ? 'is-current' : undefined}>Montras</Link>
-            <NavLink to="/configurador" className={navClass}>Configurador de caixas</NavLink>
+            <NavLink to="/configurador" state={openState(location, '/configurador')} className={navClass}>Configurador de caixas</NavLink>
             <Link to={{ pathname: '/', hash: '#contacto' }}>Contacto</Link>
             <span className="up-flex" />
-            {variant !== 'configurador' && (
-                <Link to="/configurador" className="up-topbar-cta">Pedir orçamento</Link>
-            )}
             {variant === 'home' && <span className="up-topbar-date">{today}</span>}
         </header>
     );
@@ -85,6 +102,9 @@ const ICON = {
  * "Início"); `variant="montras"` é a do ficheiro das montras.
  */
 export const UpDock = memo(function UpDock({ variant = 'home', montrasPath }) {
+    const location = useLocation();
+    const cfgState = openState(location, '/configurador');
+    const pedidoState = openState(location, PEDIDO_PATH);
     if (variant === 'montras') {
         return (
             <nav className="up-dock up-dock--montras" aria-label="Dock">
@@ -94,11 +114,11 @@ export const UpDock = memo(function UpDock({ variant = 'home', montrasPath }) {
                 <Link to={montrasPath} className="up-dock-item is-current" aria-current="page">
                     <span className="up-dock-icon">{ICON.grid}</span>Montras
                 </Link>
-                <Link to="/configurador" className="up-dock-item">
+                <Link to="/configurador" state={cfgState} className="up-dock-item">
                     <span className="up-dock-icon">{ICON.box()}</span>Caixas
                 </Link>
                 <span className="up-dock-sep" aria-hidden="true" />
-                <Link to="/configurador" className="up-dock-cta up-dock-cta--plain">Pedir orçamento</Link>
+                <Link to={PEDIDO_PATH} state={pedidoState} className="up-dock-cta up-dock-cta--plain">Pedir orçamento</Link>
             </nav>
         );
     }
@@ -108,14 +128,14 @@ export const UpDock = memo(function UpDock({ variant = 'home', montrasPath }) {
             <Link to={montrasPath} className="up-dock-item">
                 <span className="up-dock-icon">{ICON.grid}</span>Montras
             </Link>
-            <Link to="/configurador" className="up-dock-item">
+            <Link to="/configurador" state={cfgState} className="up-dock-item">
                 <span className="up-dock-icon">{ICON.box()}</span>Caixas
             </Link>
             <a href="#contacto" className="up-dock-item">
                 <span className="up-dock-icon">{ICON.mail}</span>Contacto
             </a>
             <span className="up-dock-sep" aria-hidden="true" />
-            <Link to="/configurador" className="up-dock-cta">
+            <Link to={PEDIDO_PATH} state={pedidoState} className="up-dock-cta">
                 <span className="up-dock-cta-icon">{ICON.box('#fff', 20, 2)}</span>Pedir orçamento
             </Link>
         </nav>

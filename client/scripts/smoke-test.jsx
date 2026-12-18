@@ -42,6 +42,9 @@ const dom = new JSDOM(
 );
 
 let compact = true;
+// As páginas novas voltam ao topo ao mudar de página; o jsdom não faz scroll.
+dom.window.scrollTo = () => {};
+
 dom.window.matchMedia = (query) => ({
     media: query,
     matches: query.includes('max-width: 900px') ? compact
@@ -518,7 +521,7 @@ begin('umponto', 'Desktop: design "Um ponto"');
 
 compact = false;
 
-await test('a home desktop tem a dock sem "Início" e as ações levam ao configurador', async () => {
+await test('a home desktop tem a dock sem "Início" e os "Pedir orçamento" levam à página do pedido', async () => {
     await go('/');
     assert.ok(!$('[role="dialog"]'), 'nenhum diálogo devia estar aberto');
     const dock = $('.up-dock');
@@ -527,7 +530,8 @@ await test('a home desktop tem a dock sem "Início" e as ações levam ao config
     assert.deepEqual(labels, ['Montras', 'Caixas', 'Contacto', 'Pedir orçamento']);
     const pedir = $$('a').filter((a) => a.textContent.trim() === 'Pedir orçamento');
     assert.ok(pedir.length >= 4, 'faltam botões "Pedir orçamento"');
-    assert.ok(pedir.every((a) => a.getAttribute('href') === '/configurador'), 'todos os "Pedir orçamento" deviam ir para /configurador');
+    assert.ok(pedir.every((a) => a.getAttribute('href') === '/pedir-orcamento'), 'todos os "Pedir orçamento" deviam ir para /pedir-orcamento');
+    assert.ok(!$('.up-topbar').textContent.includes('Pedir orçamento'), 'a barra de cima já não tem "Pedir orçamento"');
     assert.ok($('a[href="mailto:geral@classicaag.pt"]'), 'falta o email no rodapé');
     assert.equal($$('.up-home-card').length, 6, 'deviam ser 6 montras');
 });
@@ -589,17 +593,64 @@ await test('o configurador mostra a caixa 8, a vista 2D e nunca preços', async 
     assert.ok($('.cfg-dieline').textContent.includes('H 150'), 'faltam as cotas');
 });
 
-await test('a folha do pedido valida nome e email antes de enviar', async () => {
-    await go('/configurador');
-    await click($('.cfg-cta'));
-    const sheet = $('.cfg-sheet[role="dialog"]');
-    assert.ok(sheet, 'a folha não abriu');
+await test('o ponto vermelho fecha as montras (clique e Esc) e mostra um ×', async () => {
+    await go('/livros');
+    const dot = $('.up-montras-bar .up-dot--close');
+    assert.ok(dot && dot.tagName === 'BUTTON', 'o ponto devia ser um botão');
+    assert.ok(dot.querySelector('svg path'), 'falta o × do ponto');
+    await click(dot);
+    assert.equal(currentPath, '/');
+    await go('/livros');
+    await press('Escape');
+    assert.equal(currentPath, '/');
+});
+
+await test('só as embalagens levam ao configurador; os outros trabalhos pedem orçamento', async () => {
+    await go('/livros/capa-dura/gps-peregrino');
+    const quick = $$('.up-quick a').map((a) => [a.textContent.trim(), a.getAttribute('href')]);
+    assert.deepEqual(quick.map(([t]) => t), ['Pedir orçamento']);
+    assert.ok(quick[0][1].startsWith('/pedir-orcamento?ref='), quick[0][1]);
+    assert.ok(!$$('.up-side a').some((a) => a.getAttribute('href') === '/configurador'), 'em livros a barra lateral não leva ao configurador');
+    await go('/embalagens');
+    const labels = $$('.up-quick a').map((a) => a.textContent.trim());
+    assert.deepEqual(labels, ['Configurar uma caixa', 'Pedir orçamento']);
+});
+
+await test('vindo de uma montra, o pedido chega com o produto, o modelo e a referência', async () => {
+    await go('/pedir-orcamento?ref=%2Flivros%2Fcapa-dura%2Fgps-peregrino');
+    assert.match($('.ped-type[aria-checked="true"]').textContent, /Livros/);
+    assert.match($('.ped-model[aria-checked="true"]').textContent, /Capa dura/);
+    assert.match($('.ped-ref').textContent, /GPS Peregrino/);
+    assert.ok($('.ped-summary').textContent.includes('Capa dura'));
+});
+
+await test('o pedido valida os campos de cada tipo (quantidade sempre) e não mostra preços', async () => {
+    await go('/pedir-orcamento?tipo=rotulagem');
+    assert.ok(!$('.ped-models'), 'rótulos só têm um modelo');
     await act(async () => {
-        sheet.querySelector('form').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+        $('.ped-body').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
     });
     await settle();
-    assert.equal($$('.cfg-err').length, 2, 'devia pedir nome e email');
-    assert.ok(!$('.cfg-sent'), 'não devia dar o pedido como enviado');
+    const errs = $$('.cfg-err').map((e) => e.textContent);
+    assert.ok(errs.some((e) => /quantidade/i.test(e)), `falta o erro da quantidade: ${errs.join(' | ')}`);
+    assert.ok(errs.some((e) => /medidas/i.test(e)), 'faltam as medidas do rótulo');
+    assert.ok(errs.some((e) => /nome/i.test(e)) && errs.some((e) => /email/i.test(e)), 'faltam nome e email');
+    assert.ok(!$('.ped-sent'), 'não devia dar o pedido como enviado');
+    assert.ok(!/€|EUR/.test(document.body.textContent), 'não pode haver preços');
+    await click($$('.ped-type').find((b) => b.textContent.includes('Livros')));
+    assert.ok($('.ped-models'), 'livros têm modelos');
+    assert.ok($$('.ped-lab').some((l) => /páginas/i.test(l.textContent)), 'livros pedem o número de páginas');
+});
+
+await test('do configurador, "Pedir orçamento" abre o pedido com a caixa e o ponto volta à caixa', async () => {
+    await go('/configurador');
+    assert.ok($('.cfg-bar .up-dot--close'), 'o configurador tem o ponto que fecha');
+    await click($('.cfg-cta'));
+    assert.equal(currentPath, '/pedir-orcamento');
+    assert.match($('.ped-model[aria-checked="true"]').textContent, /abas invertidas/i);
+    assert.ok($('.ped-summary').textContent.includes('80 × 80 × 150 mm'), 'faltam as medidas da caixa');
+    await click($('.up-dot--close'));
+    assert.equal(currentPath, '/configurador');
 });
 
 // ── Resultado ────────────────────────────────────────────────────────────────

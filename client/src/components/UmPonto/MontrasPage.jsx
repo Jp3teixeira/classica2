@@ -3,7 +3,8 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 
 import SmartImage from '../SmartImage';
 import NotFoundPage from './NotFoundPage';
-import { TopBar, UpDock, WinDot } from './Chrome';
+import { TopBar, UpDock, CloseDot } from './Chrome';
+import { useCloseWindow, fromHere, PEDIDO_PATH } from './windowNav';
 import { MONTRAS, montraOf, subLabel } from '../../data/montras';
 import {
     NAV, ALL_SLUG, findCategory, findProduct, buildPath, getProductImages,
@@ -40,6 +41,7 @@ export default function MontrasPage({ montrasPath }) {
     const location = useLocation();
     const [query, setQuery] = useState('');
     const searchId = useId();
+    const close = useCloseWindow('/');
 
     const isAll = categorySlug === ALL_SLUG;
     const category = isAll ? null : findCategory(categorySlug);
@@ -81,6 +83,14 @@ export default function MontrasPage({ montrasPath }) {
 
     if (!ok) return <NotFoundPage montrasPath={montrasPath} />;
 
+    // Ao abrir o configurador ou o pedido daqui, o ponto vermelho deles volta
+    // a esta montra (já sem o "de onde vim" da montra, para não andar às voltas).
+    const from = fromHere({ ...location, state: { all: location.state?.all } });
+    const pedidoTo = (it) => (it
+        ? `${PEDIDO_PATH}?ref=${encodeURIComponent(it.path || buildPath(it.category, it.sub, it.product))}`
+        : (category ? `${PEDIDO_PATH}?tipo=${category.id}` : PEDIDO_PATH));
+    const isBoxes = (it) => it?.category.id === 'embalagens';
+
     const searching = query.trim().length > 0;
     const tabs = category
         ? [{ key: 'all', label: montra?.all || 'Todos', to: `/${category.slug}`, on: showAllSubs },
@@ -96,7 +106,7 @@ export default function MontrasPage({ montrasPath }) {
             <div className="up-montras-wrap">
                 <div className="up-win up-montras-win">
                     <div className="up-montras-bar">
-                        <WinDot />
+                        <CloseDot onClick={close} label="Fechar as montras" />
                         <h1 className="up-montras-title">{catName}</h1>
                         {tabs.length > 0 && (
                             <div role="group" aria-label="Subcategoria" className="up-seg">
@@ -127,8 +137,10 @@ export default function MontrasPage({ montrasPath }) {
                                 );
                             })}
                             <div className="up-side-head up-side-head--gap2">Ações</div>
-                            <Link to="/configurador">Configurar uma caixa</Link>
-                            <Link to="/configurador" className="up-side-cta">Pedir orçamento</Link>
+                            {(!category || category.id === 'embalagens') && (
+                                <Link to="/configurador" state={from}>Configurar uma caixa</Link>
+                            )}
+                            <Link to={pedidoTo(null)} state={from} className="up-side-cta">Pedir orçamento</Link>
                         </nav>
 
                         <div className="up-montras-grid" aria-live={searching ? 'polite' : undefined}>
@@ -159,9 +171,18 @@ export default function MontrasPage({ montrasPath }) {
                                     <SmartImage key={selected.img} src={selected.img} alt={selected.product.name} className="up-quick-img" sizes="300px" fadeIn />
                                     <h2 className="up-quick-name">{selected.product.name}</h2>
                                     <div className="up-quick-meta">{montraOf(selected.category.id)?.label} · {subLabel(selected.sub)}</div>
-                                    <p className="up-quick-text">Quer algo parecido? Envie-nos o pedido com este trabalho como referência e respondemos com o orçamento por email.</p>
-                                    <Link to="/configurador" state={{ ref: selected.product.name }} className="up-pill up-pill--red">Pedir orçamento parecido</Link>
-                                    <Link to="/configurador" className="up-pill up-pill--line">Configurar uma caixa</Link>
+                                    {isBoxes(selected) ? (
+                                        <>
+                                            <p className="up-quick-text">Desenhe a sua caixa no configurador e veja-a em 3D, ou peça já o orçamento com este trabalho como referência.</p>
+                                            <Link to="/configurador" state={from} className="up-pill up-pill--red">Configurar uma caixa</Link>
+                                            <Link to={pedidoTo(selected)} state={from} className="up-pill up-pill--line">Pedir orçamento</Link>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <p className="up-quick-text">Quer algo parecido? Peça o orçamento com este trabalho como referência e respondemos por email.</p>
+                                            <Link to={pedidoTo(selected)} state={from} className="up-pill up-pill--red">Pedir orçamento</Link>
+                                        </>
+                                    )}
                                 </>
                             )}
                         </aside>

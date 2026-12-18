@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import SmartImage from '../SmartImage';
 import { CMark, TopBar, UpDock, WinDot } from './Chrome';
+import { PEDIDO_PATH, fromHere } from './windowNav';
 import { MONTRAS, HERO_WINDOWS } from '../../data/montras';
 import { CONTACT } from '../../data/contact';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
@@ -16,6 +17,8 @@ const STEPS = [
 export default function HomePage({ montrasPath }) {
     useDocumentMeta({ path: '/' });
     const [livro, caixa, catalogo] = HERO_WINDOWS;
+    const location = useLocation();
+    const from = fromHere(location);
 
     return (
         <div className="up-page up-home">
@@ -35,7 +38,7 @@ export default function HomePage({ montrasPath }) {
                     />
                     <div className="up-hero-actions">
                         <Link to={montrasPath} className="up-btn up-btn--ink">Ver montras</Link>
-                        <Link to="/configurador" className="up-btn up-btn--red">Pedir orçamento</Link>
+                        <Link to={PEDIDO_PATH} state={from} className="up-btn up-btn--red">Pedir orçamento</Link>
                     </div>
                 </div>
                 <div className="up-hero-desk">
@@ -59,8 +62,8 @@ export default function HomePage({ montrasPath }) {
                                 <Link key={m.id} to={`/${m.id}`} className={i === 0 ? 'is-on' : undefined}>{m.label}</Link>
                             ))}
                             <div className="up-side-head up-side-head--gap">Ações</div>
-                            <Link to="/configurador">Configurar uma caixa</Link>
-                            <Link to="/configurador" className="up-side-cta">Pedir orçamento</Link>
+                            <Link to="/configurador" state={from}>Configurar uma caixa</Link>
+                            <Link to={PEDIDO_PATH} state={from} className="up-side-cta">Pedir orçamento</Link>
                         </nav>
                         <div className="up-home-grid">
                             {MONTRAS.map((m) => (
@@ -81,7 +84,7 @@ export default function HomePage({ montrasPath }) {
                     <div className="up-copy">
                         <h2 className="up-h2">Desenhe a sua caixa.</h2>
                         <p className="up-lead up-lead--dark">Escolha o modelo, as medidas, o cartão, a impressão e o acabamento. Veja a caixa a abrir e a fechar em 3D. Envie o pedido e respondemos com o orçamento por email.</p>
-                        <Link to="/configurador" className="up-btn up-btn--red">Abrir configurador</Link>
+                        <Link to="/configurador" state={from} className="up-btn up-btn--red">Abrir configurador</Link>
                     </div>
                     <div className="up-win up-win--dark">
                         <div className="up-bar up-bar--dark">
@@ -127,7 +130,7 @@ export default function HomePage({ montrasPath }) {
                     <div className="up-footer-links">
                         <Link to={montrasPath}>Montras</Link>
                         <Link to="/configurador">Configurador</Link>
-                        <Link to="/configurador" className="up-link-red">Pedir orçamento</Link>
+                        <Link to={PEDIDO_PATH} state={from} className="up-link-red">Pedir orçamento</Link>
                     </div>
                 </div>
             </footer>

@@ -41,7 +41,7 @@ export default function App() {
     if (!isCompact) {
         return <ErrorBoundary><UmPontoApp /></ErrorBoundary>;
     }
-    if (location.pathname === '/configurador') {
+    if (location.pathname === '/configurador' || location.pathname === '/pedir-orcamento') {
         return <ErrorBoundary><CompactConfigurador /></ErrorBoundary>;
     }
 
