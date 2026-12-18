@@ -14,6 +14,7 @@ import './styles/finder.css'
 import './styles/product.css'
 import './styles/notfound.css'
 import './styles/responsive.css'
+import './styles/umponto.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

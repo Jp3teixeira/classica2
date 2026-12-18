@@ -333,6 +333,18 @@ button.traffic-light::before {
   font-weight: 500;
 }
 
+/* Ponto vermelho do logótipo a marcar a categoria aberta */
+.finder-sidebar-item.active .finder-sidebar-item-count::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  vertical-align: 1px;
+}
+
 .finder-sidebar-footer {
   padding: 12px 10px 0;
   font-size: 11px;
@@ -392,8 +404,9 @@ button.traffic-light::before {
 }
 
 .catnav-chip.active {
-  background: var(--text);
-  color: #fff;
+  background: var(--brand-red-soft);
+  color: var(--brand-red-strong);
+  font-weight: 500;
 }
 
 /* ============================================

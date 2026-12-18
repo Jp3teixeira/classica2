@@ -49,6 +49,7 @@ const MenuBar = memo(function MenuBar({ categories, activeCategorySlug, isCompac
                     fetchPriority="high"
                     draggable={false}
                 />
+                {!isCompact && <span className="menubar-logo-name" aria-hidden="true">Clássica</span>}
             </Link>
 
             {/* Em ecrãs compactos a navegação por categorias vive na TabBar

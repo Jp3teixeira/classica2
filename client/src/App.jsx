@@ -5,6 +5,8 @@ import Shell from './components/Shell';
 import FinderRoute from './components/Finder/FinderRoute';
 import NotFound from './components/NotFound/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
+import UmPontoApp, { CompactConfigurador } from './components/UmPonto/UmPontoApp';
+import { useIsCompact } from './hooks/useMediaQuery';
 
 /**
  * Árvore de rotas.
@@ -30,7 +32,18 @@ import ErrorBoundary from './components/ErrorBoundary';
  */
 export default function App() {
     const location = useLocation();
+    const isCompact = useIsCompact();
     const finderKey = location.pathname === '/' ? 'home' : 'finder';
+
+    // Design "Um ponto" (dez. 2026): em desktop, o site novo. Em ecrã
+    // compacto (telemóvel/tablet) fica o site anterior, intacto, e só o
+    // configurador é novo.
+    if (!isCompact) {
+        return <ErrorBoundary><UmPontoApp /></ErrorBoundary>;
+    }
+    if (location.pathname === '/configurador' || location.pathname === '/pedir-orcamento') {
+        return <ErrorBoundary><CompactConfigurador /></ErrorBoundary>;
+    }
 
     return (
         <ErrorBoundary>

@@ -39,9 +39,13 @@
   --traffic-minimize: #febc2e;
   --traffic-maximize: #28c840;
 
-  /* Acento */
-  --accent-blue: #0064d2;      /* 4.6:1 sobre branco */
-  --accent-blue-soft: rgba(0, 100, 210, 0.1);
+  /* Marca — as duas cores do logótipo (o "C" com o ponto vermelho).
+     O vermelho é tempero, não fundo: marca só o que está ativo e a ação
+     principal. Usar no máximo em 2-3 sítios por ecrã. */
+  --brand-ink: #1d1d1f;
+  --brand-red: #d6322b;        /* 4.8:1 sobre branco */
+  --brand-red-strong: #b8271f; /* 6.3:1 — texto vermelho pequeno, hover */
+  --brand-red-soft: rgba(214, 50, 43, 0.1);
 
   /* Tipografia — pilha de sistema: o site não carrega nenhum tipo de letra de
      terceiros (ver CSP em vercel.json). Em macOS/iOS isto já é a SF Pro, que é
@@ -105,7 +109,7 @@ body {
 
 /* Foco visível — contorno duplo para garantir contraste em fundos claros e escuros */
 :focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--brand-ink);
   outline-offset: 2px;
   border-radius: 4px;
 }

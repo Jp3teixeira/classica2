@@ -266,21 +266,21 @@ const IMAGE_MANIFEST = {
         ]
     },
     "/imagens/Logos/classica-icon": {
-        "w": 1686,
-        "h": 418,
+        "w": 1024,
+        "h": 1024,
         "s": [
             400,
             900,
-            1686
+            1024
         ]
     },
     "/imagens/Logos/classica-logo": {
-        "w": 1686,
-        "h": 418,
+        "w": 2600,
+        "h": 1204,
         "s": [
             400,
             900,
-            1686
+            1800
         ]
     },
     "/imagens/Outros/Brochuras/Brochura_Kenwood_1": {

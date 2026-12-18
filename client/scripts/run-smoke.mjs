@@ -8,7 +8,7 @@
  * Uso:
  *   npm test                    corre tudo
  *   npm test -- rotas,404       corre só essas secções
- *                               (secções: rotas 404 alcance a11y imagens mobile seo)
+ *                               (secções: rotas 404 alcance a11y imagens mobile seo umponto)
  *
  * Nota: cada rota monta uma árvore React completa. Em máquinas com pouca
  * memória, correr por secções.
