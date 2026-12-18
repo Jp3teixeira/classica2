@@ -242,7 +242,7 @@ const PRODUCTS = {
                 id: 'ld2',
                 name: 'GPS da Vida Cristã',
                 description: 'Formato 9x14cm. com 200 páginas impressas a 2/2 cores em papel Munken Pure 90gr.\n\nGuardas sem impressão em Munken Pure 150gr.\nCapa dura com gravação a seco.\nAcabamento: cosido e cartonado.',
-                image: '/imagens/Livros/Capa_Dura/Livro_GPS_D.jpg',
+                image: '/imagens/Livros/Capa_Dura/Livro_GPS_D_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '9 x 14 cm' },
                     { label: 'Páginas', value: '200' },
@@ -273,7 +273,7 @@ const PRODUCTS = {
                 id: 'ld4',
                 name: 'GPS Peregrino',
                 description: 'Formato 9x14cm. com 200 páginas impressas a 2/2 cores em papel Munken Pure 90gr.\n\nGuardas sem impressão em Munken Pure 150gr.\nCapa dura com gravação a seco.\nAcabamento: cosido e cartonado.',
-                image: '/imagens/Livros/Capa_Dura/Livro_GPS_Peregrino_D.jpg',
+                image: '/imagens/Livros/Capa_Dura/Livro_GPS_Peregrino_D_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '9 x 14 cm' },
                     { label: 'Páginas', value: '200' },
@@ -331,8 +331,8 @@ const PRODUCTS = {
                 name: 'Calendário Grupolis 4 Macetes',
                 description: 'Base no formato 34,5x99,5cm., impressa a 4/0 cores + verniz proteção + cortante especial + ilhó em cartolina v/ branco 350gr.\n\n4 macetes de calendário mensal formato 32,5x15,5cm, com 12 folhas impressas a 2/0 cores em papel ior 90gr., colados no topo.\n\nAcabamento final: colagem dos 4 macetes na base, colocação de ilhó, colocação de marcador e dobra.',
                 images: [
-                    { src: '/imagens/Calendarios/4M/Calendario_Grupolis_2_4M.jpg' },
-                    { src: '/imagens/Calendarios/4M/Calendario_Grupolis_2_Aberto_4M.jpg' }
+                    { src: '/imagens/Calendarios/4M/Calendario_Grupolis_2_4M_fb.jpg' },
+                    { src: '/imagens/Calendarios/4M/Calendario_Grupolis_2_Aberto_4M_fb.jpg' }
                 ],
                 characteristics: [
                     { label: 'Base', value: '34,5 x 99,5 cm' },
@@ -357,7 +357,7 @@ const PRODUCTS = {
                 id: 'mc1',
                 name: 'Embalagem Way Up',
                 description: 'Formato 130x220x185mm. Micro canelado, fundo automático.',
-                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUP_MC_1.jpg',
+                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUP_MC_1_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '130 x 220 x 185 mm' },
                     { label: 'Material', value: 'Micro canelado' },
@@ -368,7 +368,7 @@ const PRODUCTS = {
                 id: 'mc2',
                 name: 'Embalagem Sport',
                 description: 'Formato 148x193x100mm. Micro canelado.',
-                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Sport_MC_2.jpg',
+                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Sport_MC_2_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '148 x 193 x 100 mm' },
                     { label: 'Material', value: 'Micro canelado' }
@@ -378,7 +378,7 @@ const PRODUCTS = {
                 id: 'mc3',
                 name: 'Embalagem Kefood',
                 description: 'Formato 127x285x150mm. Micro canelado, fundo automático.',
-                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Kefood_MC_3.jpg',
+                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Kefood_MC_3_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '127 x 285 x 150 mm' },
                     { label: 'Material', value: 'Micro canelado' },
@@ -390,8 +390,8 @@ const PRODUCTS = {
                 name: 'Embalagem Redo',
                 description: 'Formato 160x137x60mm. Mini micro canelado.',
                 images: [
-                    { src: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Aberta.jpg' },
-                    { src: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Fechada.jpg' }
+                    { src: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Aberta_fb.jpg' },
+                    { src: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Fechada_fb.jpg' }
                 ],
                 characteristics: [
                     { label: 'Formato', value: '160 x 137 x 60 mm' },
@@ -402,7 +402,7 @@ const PRODUCTS = {
                 id: 'mc5',
                 name: 'Embalagem Way Up Snack Proteico',
                 description: 'Formato 125x287x150mm. Micro canelado, fundo automático.',
-                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUPproteico_MC_5.jpg',
+                image: '/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUPproteico_MC_5_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '125 x 287 x 150 mm' },
                     { label: 'Material', value: 'Micro canelado' },
@@ -416,8 +416,8 @@ const PRODUCTS = {
                 name: 'Caixa Celeiro',
                 description: 'Formato 80x55x145mm.\n\nImpressão a 4/0 cores com verniz proteção e colagem lateral.',
                 images: [
-                    { src: '/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Aberta.jpg' },
-                    { src: '/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Fechada.jpg' }
+                    { src: '/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Aberta_fb.jpg' },
+                    { src: '/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Fechada_fb.jpg' }
                 ],
                 characteristics: [
                     { label: 'Formato', value: '80 x 55 x 145 mm' },
@@ -430,7 +430,7 @@ const PRODUCTS = {
                 id: 'ct2',
                 name: 'Caixa Sun Booster',
                 description: 'Formato 70x70x137mm.\n\nImpressão a 4/4 cores com plastificação brilho.',
-                image: '/imagens/Embalagens/Cartolina/Cartolina_SUNBOOSTER_2.jpg',
+                image: '/imagens/Embalagens/Cartolina/Cartolina_SUNBOOSTER_2_fb.jpg',
                 characteristics: [
                     { label: 'Formato', value: '70 x 70 x 137 mm' },
                     { label: 'Impressão', value: '4/4 cores' },
@@ -442,7 +442,7 @@ const PRODUCTS = {
                 id: 'ct3',
                 name: 'Caixa Ptit Truc',
                 description: 'Impressão a 4/0 cores com verniz proteção.\n\nInterior com plastificação alimentar.',
-                image: '/imagens/Embalagens/Cartolina/Cartolina_PTITTRUC_3_Fechada.jpg',
+                image: '/imagens/Embalagens/Cartolina/Cartolina_PTITTRUC_3_Fechada_fb.jpg',
                 characteristics: [
                     { label: 'Impressão', value: '4/0 cores + verniz proteção' },
                     { label: 'Interior', value: 'Plastificação alimentar' },
@@ -461,7 +461,7 @@ const PRODUCTS = {
                 id: 'rot1',
                 name: 'Rótulo To Skin — Colagénio Café',
                 description: 'Rótulo autocolante em bobine "To Skin".\n\nFormato 111x335mm, impresso a 4/0 cores em autoadesivo couché semi-mate 90g.',
-                image: '/imagens/Rotulos/Rotulo_Toskin_Cafe.jpg',
+                image: '/imagens/Rotulos/Rotulo_Toskin_Cafe_fb.jpg',
                 characteristics: [
                     { label: 'Marca', value: 'To Skin' },
                     { label: 'Formato', value: '111 x 335 mm' },
@@ -473,7 +473,7 @@ const PRODUCTS = {
                 id: 'rot2',
                 name: 'Rótulo To Skin — Colagénio Frutos Vermelhos',
                 description: 'Rótulo autocolante em bobine "To Skin".\n\nFormato 111x335mm, impresso a 4/0 cores em autoadesivo couché semi-mate 90g.',
-                image: '/imagens/Rotulos/Rotulo_Toskin_Colageno-frutos-vermelhos.jpg',
+                image: '/imagens/Rotulos/Rotulo_Toskin_Colageno-frutos-vermelhos_fb.jpg',
                 characteristics: [
                     { label: 'Marca', value: 'To Skin' },
                     { label: 'Formato', value: '111 x 335 mm' },
@@ -485,7 +485,7 @@ const PRODUCTS = {
                 id: 'rot3',
                 name: 'Rótulo Nutrimoa — Baunilha',
                 description: 'Rótulo autocolante em bobine "Nutrimoa".\n\nFormato 172x320mm, impresso a 4/0 cores em autoadesivo couché semi-mate 90g.',
-                image: '/imagens/Rotulos/Rotulo_Nutrimoa_Baunilha.png',
+                image: '/imagens/Rotulos/Rotulo_Nutrimoa_Baunilha_fb.jpg',
                 characteristics: [
                     { label: 'Marca', value: 'Nutrimoa' },
                     { label: 'Formato', value: '172 x 320 mm' },
@@ -497,7 +497,7 @@ const PRODUCTS = {
                 id: 'rot4',
                 name: 'Rótulo Nutrimoa — Café',
                 description: 'Rótulo autocolante em bobine "Nutrimoa".\n\nFormato 172x320mm, impresso a 4/0 cores em autoadesivo couché semi-mate 90g.',
-                image: '/imagens/Rotulos/Rotulo_Nutrimoa_Cafe.png',
+                image: '/imagens/Rotulos/Rotulo_Nutrimoa_Cafe_fb.jpg',
                 characteristics: [
                     { label: 'Marca', value: 'Nutrimoa' },
                     { label: 'Formato', value: '172 x 320 mm' },
@@ -509,7 +509,7 @@ const PRODUCTS = {
                 id: 'rot5',
                 name: 'Rótulo Nutrimoa — Chocolate',
                 description: 'Rótulo autocolante em bobine "Nutrimoa".\n\nFormato 172x320mm, impresso a 4/0 cores em autoadesivo couché semi-mate 90g.',
-                image: '/imagens/Rotulos/Rotulo_Nutrimoa_Chocolate.png',
+                image: '/imagens/Rotulos/Rotulo_Nutrimoa_Chocolate_fb.jpg',
                 characteristics: [
                     { label: 'Marca', value: 'Nutrimoa' },
                     { label: 'Formato', value: '172 x 320 mm' },
@@ -562,8 +562,8 @@ const PRODUCTS = {
                 name: 'Postal Duotone',
                 description: 'Postais duotone, formato 105x150mm.\n\nPlano total 64,3x15cm., impressos a 2/1 cores + verniz UV geral frente, em cartolina cromo v/ branco 260gr.\nAplicação de vincos e dobra manual.',
                 images: [
-                    { src: '/imagens/Outros/Postais/Postal_Ordem_2_Aberto.jpg' },
-                    { src: '/imagens/Outros/Postais/Postal_Ordem_2_Fechado.jpg' }
+                    { src: '/imagens/Outros/Postais/Postal_Ordem_2_Aberto_fb.jpg' },
+                    { src: '/imagens/Outros/Postais/Postal_Ordem_2_Fechado_fb.jpg' }
                 ],
                 characteristics: [
                     { label: 'Formato', value: '105 x 150 mm' },
@@ -578,8 +578,8 @@ const PRODUCTS = {
                 name: 'Postal a Cores',
                 description: 'Postais a cores, formato 105x150mm.\n\nPlano total 129,6x15cm. (2 planos fto. 64,3x15cm colados com fita dupla face), impressos a 4/1 cor + verniz UV mate geral, em cartolina cromo v/ branco 260gr.\nAplicação de vincos, fita cola duas faces e dobra manual.',
                 images: [
-                    { src: '/imagens/Outros/Postais/Postal_Ordem_1_Fechado.jpg' },
-                    { src: '/imagens/Outros/Postais/Postal_Ordem_1_Aberto.jpg' }
+                    { src: '/imagens/Outros/Postais/Postal_Ordem_1_Fechado_fb.jpg' },
+                    { src: '/imagens/Outros/Postais/Postal_Ordem_1_Aberto_fb.jpg' }
                 ],
                 characteristics: [
                     { label: 'Formato', value: '105 x 150 mm' },
@@ -596,9 +596,9 @@ const PRODUCTS = {
                 name: 'Calendário de Secretária JMV 2025',
                 description: 'Formato 12x16cm.\nIMPRESSÃO ESTOCÁSTICA.\n\n12 folhas impressas a 4/4 cores + verniz proteção em couché mate 250gr.\n1 folha impressa a 4/4 cores + verniz proteção em couché mate 350gr.\nBase formato aberto 46x12cm., impressa a 1/0 cor em cartolina cromo v/ branco 400gr.\n\nAcabamento: espiral metálica.',
                 images: [
-                    { src: '/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Aberto.jpg', label: 'Aberto' },
-                    { src: '/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Fechado.jpg', label: 'Fechado' },
-                    { src: '/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Lado.jpg', label: 'Lado' }
+                    { src: '/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Aberto_fb.jpg', label: 'Aberto' },
+                    { src: '/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Fechado_fb.jpg', label: 'Fechado' },
+                    { src: '/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Lado_fb.jpg', label: 'Lado' }
                 ],
                 characteristics: [
                     { label: 'Formato', value: '12 x 16 cm' },
@@ -616,7 +616,7 @@ const PRODUCTS = {
                 id: 'emr1',
                 name: 'Embalagem Redonda — Collagen Lemon',
                 description: 'Tubo "Collagen Lemon".\n\nTubo com diâmetro de 9,5cm e com 17cm de altura, com tampas metálicas.\nForra exterior em papel offset 120g, impresso a 4/0 cores.\nCom tampas em preto mate.',
-                image: '/imagens/Outros/Embalagens_Redondas/Embalagem_Redonda_1.jpg',
+                image: '/imagens/Outros/Embalagens_Redondas/Embalagem_Redonda_1_fb.jpg',
                 characteristics: [
                     { label: 'Diâmetro', value: '9,5 cm' },
                     { label: 'Altura', value: '17 cm' },

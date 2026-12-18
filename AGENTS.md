@@ -49,15 +49,12 @@ vazio (sem pré-renderização).
 
 ## Outras tarefas em pausa (não urgentes, só para contexto)
 
-- **Fotos de produtos (categoria Embalagens)**: o dono do site pediu para
-  melhorar visualmente as fotos de embalagens, que "parecem tiradas à mão".
-  Foi validado um pipeline (balanço de brancos + auto-levels + unsharp mask +
-  recorte manual por imagem) numa foto de teste
-  (`Cartolina_SUNBOOSTER_2.jpg`), com resultado aprovado informalmente, mas
-  **ainda faltam as outras 9 fotos da pasta `Embalagens`** — ficou em pausa
-  quando o utilizador mudou de assunto para a animação do Finder. Regra
-  importante dada pelo utilizador: qualquer edição tem de **melhorar**
-  visualmente sem perder qualidade — ser rigoroso.
+- **Fotos de produtos — feito (18 dez. 2026)**: 27 fotos (embalagens, postais,
+  calendários, livros GPS, Grupolis) passaram a fundo branco puro com sombra
+  suave, canvas 2400x1800 (4:3), e os 5 rótulos passaram de arte plana a
+  mockups de frasco 3D. Os novos originais têm sufixo `_fb.jpg` (força a
+  atualização da cache). Os esquemas dos calendários de parede 3M/4M e os
+  mockups de livros/catálogos ficaram como estavam.
 - **Formulário de contacto direto**: o botão "Saber mais" na ficha do
   produto hoje só abre o painel de contacto com o email da empresa. O dono do
   site concordou, no futuro, em ter um formulário que envie email

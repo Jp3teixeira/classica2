@@ -15,21 +15,22 @@ const IMAGE_MANIFEST = {
             1080
         ]
     },
-    "/imagens/Calendarios/4M/Calendario_Grupolis_2_4M": {
-        "w": 3474,
-        "h": 2516,
+    "/imagens/Calendarios/4M/Calendario_Grupolis_2_4M_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Calendarios/4M/Calendario_Grupolis_2_Aberto_4M": {
-        "w": 624,
-        "h": 1632,
+    "/imagens/Calendarios/4M/Calendario_Grupolis_2_Aberto_4M_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
-            624
+            900,
+            1800
         ]
     },
     "/imagens/Calendarios/4M/MockUpCalendario4M": {
@@ -67,90 +68,90 @@ const IMAGE_MANIFEST = {
             1184
         ]
     },
-    "/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Aberta": {
-        "w": 2643,
-        "h": 3578,
+    "/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Aberta_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Fechada": {
-        "w": 1998,
-        "h": 3368,
+    "/imagens/Embalagens/Cartolina/Cartolina_Celeiro_1_Fechada_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Cartolina/Cartolina_PTITTRUC_3_Fechada": {
-        "w": 3035,
-        "h": 2249,
+    "/imagens/Embalagens/Cartolina/Cartolina_PTITTRUC_3_Fechada_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Cartolina/Cartolina_SUNBOOSTER_2": {
-        "w": 2296,
-        "h": 2871,
+    "/imagens/Embalagens/Cartolina/Cartolina_SUNBOOSTER_2_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Kefood_MC_3": {
-        "w": 2724,
-        "h": 3134,
+    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Kefood_MC_3_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Aberta": {
-        "w": 3798,
-        "h": 2567,
+    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Aberta_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Fechada": {
-        "w": 3072,
-        "h": 3415,
+    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_REDO_MC_4_Fechada_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Sport_MC_2": {
-        "w": 3127,
-        "h": 2371,
+    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_Sport_MC_2_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUPproteico_MC_5": {
-        "w": 3072,
-        "h": 3101,
+    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUP_MC_1_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUP_MC_1": {
-        "w": 3033,
-        "h": 2885,
+    "/imagens/Embalagens/Micro_Canelado_MC/Embalagem_WAYUPproteico_MC_5_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
@@ -166,18 +167,18 @@ const IMAGE_MANIFEST = {
             1366
         ]
     },
-    "/imagens/Livros/Capa_Dura/Livro_GPS_D": {
-        "w": 2686,
-        "h": 2757,
+    "/imagens/Livros/Capa_Dura/Livro_GPS_D_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Livros/Capa_Dura/Livro_GPS_Peregrino_D": {
-        "w": 3072,
-        "h": 4096,
+    "/imagens/Livros/Capa_Dura/Livro_GPS_Peregrino_D_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
@@ -299,115 +300,117 @@ const IMAGE_MANIFEST = {
             848
         ]
     },
-    "/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Aberto": {
-        "w": 896,
-        "h": 1152,
-        "s": [
-            400,
-            896
-        ]
-    },
-    "/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Fechado": {
-        "w": 896,
-        "h": 1152,
-        "s": [
-            400,
-            896
-        ]
-    },
-    "/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Lado": {
-        "w": 3072,
-        "h": 4096,
+    "/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Aberto_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Outros/Embalagens_Redondas/Embalagem_Redonda_1": {
-        "w": 2464,
-        "h": 2972,
+    "/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Fechado_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Outros/Postais/Postal_Ordem_1_Aberto": {
-        "w": 3072,
-        "h": 4096,
+    "/imagens/Outros/Calendarios_Secretaria/Calendario_De_Secretaria_JMV_1_Lado_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Outros/Postais/Postal_Ordem_1_Fechado": {
-        "w": 4096,
-        "h": 3072,
+    "/imagens/Outros/Embalagens_Redondas/Embalagem_Redonda_1_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Outros/Postais/Postal_Ordem_2_Aberto": {
-        "w": 3072,
-        "h": 3514,
+    "/imagens/Outros/Postais/Postal_Ordem_1_Aberto_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Outros/Postais/Postal_Ordem_2_Fechado": {
-        "w": 4096,
-        "h": 3072,
+    "/imagens/Outros/Postais/Postal_Ordem_1_Fechado_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Rotulos/Rotulo_Nutrimoa_Baunilha": {
-        "w": 1628,
-        "h": 913,
-        "s": [
-            400,
-            900,
-            1628
-        ]
-    },
-    "/imagens/Rotulos/Rotulo_Nutrimoa_Cafe": {
-        "w": 1343,
-        "h": 763,
-        "s": [
-            400,
-            900,
-            1343
-        ]
-    },
-    "/imagens/Rotulos/Rotulo_Nutrimoa_Chocolate": {
-        "w": 1227,
-        "h": 793,
-        "s": [
-            400,
-            900,
-            1227
-        ]
-    },
-    "/imagens/Rotulos/Rotulo_Toskin_Cafe": {
-        "w": 1933,
-        "h": 896,
+    "/imagens/Outros/Postais/Postal_Ordem_2_Aberto_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
             1800
         ]
     },
-    "/imagens/Rotulos/Rotulo_Toskin_Colageno-frutos-vermelhos": {
-        "w": 1910,
-        "h": 727,
+    "/imagens/Outros/Postais/Postal_Ordem_2_Fechado_fb": {
+        "w": 2400,
+        "h": 1800,
+        "s": [
+            400,
+            900,
+            1800
+        ]
+    },
+    "/imagens/Rotulos/Rotulo_Nutrimoa_Baunilha_fb": {
+        "w": 2400,
+        "h": 1800,
+        "s": [
+            400,
+            900,
+            1800
+        ]
+    },
+    "/imagens/Rotulos/Rotulo_Nutrimoa_Cafe_fb": {
+        "w": 2400,
+        "h": 1800,
+        "s": [
+            400,
+            900,
+            1800
+        ]
+    },
+    "/imagens/Rotulos/Rotulo_Nutrimoa_Chocolate_fb": {
+        "w": 2400,
+        "h": 1800,
+        "s": [
+            400,
+            900,
+            1800
+        ]
+    },
+    "/imagens/Rotulos/Rotulo_Toskin_Cafe_fb": {
+        "w": 2400,
+        "h": 1800,
+        "s": [
+            400,
+            900,
+            1800
+        ]
+    },
+    "/imagens/Rotulos/Rotulo_Toskin_Colageno-frutos-vermelhos_fb": {
+        "w": 2400,
+        "h": 1800,
         "s": [
             400,
             900,
